@@ -518,11 +518,11 @@
   /* ---------- v3: 3D mannequin, story chapters and the game ---------- */
   .hero, .salon { touch-action: pan-y; }
   .has-3d .hero-in { justify-content: flex-end; padding-bottom: 8px; z-index: 1; }
-  .has-3d .hero::before { content: ""; position: absolute; inset: 42% 0 0 0; background: linear-gradient(rgba(20, 8, 13, 0), rgba(20, 8, 13, .9) 42%); pointer-events: none; }
+  .has-3d .hero::before { content: ""; position: absolute; inset: 20% 0 0 0; background: linear-gradient(rgba(20, 8, 13, 0), rgba(20, 8, 13, .6) 30%, rgba(20, 8, 13, .92) 56%, rgba(20, 8, 13, .86) 78%, rgba(20, 8, 13, 0)); pointer-events: none; }   /* fades out at the foot too, so no hard edge crosses the doll when the page scrolls */
   .has-3d .hero .lead { margin-bottom: 18px; }
   .has-3d .hero h1 { font-size: clamp(50px, min(14.5vw, 12vh), 132px); line-height: 1.35; }
   .has-3d .hero .hint { display: none; }
-  .has-3d .marquee span { font-size: clamp(30px, 8vw, 70px); }
+  .has-3d .marquee span { font-size: clamp(30px, 8vw, 70px); text-shadow: 0 2px 14px rgba(20, 8, 13, .9); }
   .has-3d .finale { position: relative; align-items: end; padding-bottom: 120px; }
   .has-3d .finale::before { content: ""; position: absolute; inset: 38% 0 0 0; background: linear-gradient(rgba(20, 8, 13, 0), rgba(20, 8, 13, .92) 40%); pointer-events: none; }
   .has-3d .finale .wrap { position: relative; }
@@ -530,6 +530,18 @@
   .story-head { text-align: center; padding: 80px 22px 0; }
   .story-head h2 { color: var(--cream); }
   .story-head .sub { color: rgba(246, 227, 191, .78); }
+  /* text over the doll on phones (user: «التباين بين الخط والخلفية لما يجي قدام الدمية»): a soft dark pool behind each block and a firm shadow on the letters */
+  @media (max-width: 899px) {
+    .has-3d .hero-in::after, .has-3d .story-head::before { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+    .has-3d .hero-in::after { inset: auto -10% 10% -10%; height: 70%; background: radial-gradient(ellipse 58% 50% at 50% 50%, rgba(20, 8, 13, .78), rgba(20, 8, 13, 0) 78%); }
+    .has-3d .story-head { position: relative; isolation: isolate; }
+    .has-3d .story-head::before { inset: 30px -12px -40px; background: radial-gradient(ellipse 62% 56% at 50% 55%, rgba(20, 8, 13, .85), rgba(20, 8, 13, 0) 76%); }
+    .has-3d .hero .where, .has-3d .hero .lead, .has-3d .hero .tag, .has-3d .story-head .kicker, .has-3d .story-head h2, .has-3d .story-head .sub { text-shadow: 0 1px 2px rgba(20, 8, 13, .95), 0 2px 18px rgba(20, 8, 13, .95); }
+    .has-3d .hero .tag { color: #f6cdc5; }
+    .has-3d .hero .lead, .has-3d .story-head .sub { color: rgba(246, 227, 191, .95); }
+    .has-3d .hero h1 .clip { filter: drop-shadow(0 2px 3px rgba(20, 8, 13, .9)) drop-shadow(0 6px 22px rgba(20, 8, 13, .85)); }
+    .has-3d .story-head h2 .clip { filter: drop-shadow(0 2px 3px rgba(20, 8, 13, .9)); }
+  }
   .chapter { min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; justify-content: center; padding: 0 20px 112px; }
   .chapter .svc { width: min(100%, 430px); }
   .salon { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; color: var(--champ); padding: 0 10px; }
@@ -579,6 +591,8 @@
   .g-opt .ic .th-doll, .g-opt .ic .th-hair, .g-opt .ic .th-tint { position: absolute; inset: 0; width: 100%; height: 100%; }
   .g-opt .ic .th-doll, .g-opt .ic .th-hair { object-fit: cover; }
   .g-opt .ic .th-tint { background: var(--hc, #5a341f); mix-blend-mode: multiply; -webkit-mask-size: cover; mask-size: cover; -webkit-mask-position: center; mask-position: center; transition: background .5s; }
+  .g-opt.wait .ic::after { content: ""; position: absolute; inset: 0; margin: auto; width: 30px; height: 30px; border-radius: 50%; border: 2.5px solid rgba(252, 244, 236, .35); border-top-color: var(--cream); animation: gspin .8s linear infinite; }
+  @keyframes gspin { to { transform: rotate(360deg); } }
   .g-opt[aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px var(--gold), 0 12px 24px -12px rgba(217, 165, 95, .9); }
   .g-opt[aria-pressed="true"]::after, .g-wants li.ok .mk { content: ""; position: absolute; top: 7px; inset-inline-end: 7px; width: 22px; height: 22px; border-radius: 50%; background: var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.6 2.6L12 5.6' fill='none' stroke='%232a1208' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
   .g-opts.sws { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-content: center; gap: 8px; overflow: visible; margin: 0; padding: 0 0 4px; }

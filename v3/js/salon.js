@@ -89,6 +89,7 @@
     gltf.scene.updateMatrixWorld(true); dollCyl = new Float32Array(CNY * CNP);
     var q = new V3(); gltf.scene.traverse(function (o) { if (!o.isMesh) return; var pos = o.geometry.attributes.position; for (var k = 0; k < pos.count; k += 2) cylAdd(dollCyl, q.fromBufferAttribute(pos, k).applyMatrix4(o.matrixWorld)); });
     model.add(gltf.scene); dollReady = true; placeAcc(shown); kick();
+    setTimeout(preloadStyles, 1500);
   });
 
   /* ---------- hairstyles: one Meshy model each, loaded the first time it is asked for ---------- */
@@ -166,6 +167,17 @@
           'totalEmissiveRadiance += vec3(1.0, 0.8, 0.55) * (edge * 0.35 + glint * 1.6);'].join('\n'));
     };
     return m;
+  }
+  // every hairstyle is fetched quietly one after another once the doll is in, and handed to the GPU straight away,
+  // so a tap in the game changes the hair at once instead of waiting for the download (user: «يتأخر بعد ما اضغط»)
+  function warm(st) {
+    if (st.warm) return; st.warm = true;
+    st.mesh.traverse(function (o) { if (o.isMesh) ['map', 'normalMap'].forEach(function (k) { if (o.material[k]) renderer.initTexture(o.material[k]); }); });
+    var vis = st.mesh.visible; st.mesh.visible = true; try { renderer.compile(scene, camera); } catch (e) {} st.mesh.visible = vis;
+  }
+  function preloadStyles() {
+    var list = STYLES.slice(), k = 0;
+    (function next() { if (k >= list.length) return; loadStyle(list[k++], function (st) { warm(st); setTimeout(next, 250); }); })();
   }
   function loadStyle(name, done) {
     var st = styles[name];
@@ -541,7 +553,8 @@
     stepTo: function (v) { frozen = false; for (var n = 0; n < 500 && shown && shown.t < v; n++) stepHair(0.01); frozen = true; },
     grow: function (v) { if (shown) { frozen = true; shown.grow.value = v; } },
     state: function () { return { active: active, look: look, shown: shown && shown.name, want: want, grow: shown ? shown.grow.value : 0 }; },
-    range: function () { return [hairRange.value.x, hairRange.value.y, D.floor]; }
+    range: function () { return [hairRange.value.x, hairRange.value.y, D.floor]; },
+    view: function () { return { vt: vt, view: view, small: small }; }
   };
 
   /* ---------- the game ---------- */
@@ -590,6 +603,7 @@
         if (game[tab] === o[0]) return;
         history.push({ style: game.style, color: game.color, acc: game.acc }); if (history.length > 30) history.shift();
         game[tab] = o[0]; if (game.style === 'bald') game.style = FIRST; changed();
+        if (tab === 'style' && !(styles[o[0]] && styles[o[0]].ready)) { var w = opts.querySelector('[aria-pressed="true"]'); if (w) w.classList.add('wait'); loadStyle(o[0], function () { draw(); }); }
       });
       opts.appendChild(b);
     });
