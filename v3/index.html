@@ -960,8 +960,8 @@
 
   <section id="courses" class="courses fp" data-look="course" data-spin>
     <div class="course-main"><div class="wrap">
-      <div class="course-card" data-r>
-        <img class="course-pic" src="media/course.jpg" alt="يد سمية وهي تشكل تموجة في الشعر" loading="lazy" onerror="this.remove()">
+      <div class="course-card">
+        <!-- the hand picture goes here once it exists: <img class="course-pic" src="media/course.jpg" alt="يد سمية وهي تشكل تموجة في الشعر"> -->
         <div class="course-body">
           <h2 data-t>تعلمي التساريح معي</h2>
           <p data-t>راسليني لمعرفة تفاصيل الدورات والمواعيد الجاية</p>
@@ -1316,7 +1316,7 @@
     return lines.join('\n');
   }
   // الطلب ينرسل بالإيميل عن طريق FormSubmit. حطي هنا الإيميل اللي تستقبل عليه سمية الطلبات
-  var BOOKING_EMAIL = '';
+  var BOOKING_EMAIL = 'nojood-alamri@outlook.com';
   var form = document.getElementById('form'), sendBtn = document.getElementById('send');
   var nameIn = document.getElementById('cname'), phoneIn = document.getElementById('cphone');
   var eName = document.getElementById('e-name'), ePhone = document.getElementById('e-phone');

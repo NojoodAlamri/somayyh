@@ -551,6 +551,8 @@
     });
     if (any !== visible) { visible = any; if (any) kick(); }
     if (best && any) apply(best.getAttribute('data-look'));
+    // between doll sections (work, booking, steps) she is hidden, so put her in place for the next one now: no flying in when it arrives
+    if (best && !any && best.getAttribute('data-look') !== active) { apply(best.getAttribute('data-look')); if (dbg) dbg.settle(); }
     // game controls (turn arrows, no booking bar) only while the salon itself fills the middle of the screen, not in the sections after it
     root.classList.toggle('at-game', !!(any && best && bd < 40 && best.getAttribute('data-look') === 'game'));
   }
