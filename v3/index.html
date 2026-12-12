@@ -166,8 +166,8 @@
   .scrolled .nav .mark { opacity: 1; transform: none; }
   .nav-end { display: flex; align-items: center; gap: 8px; }
   .nav .lang {
-    pointer-events: auto; cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 500; letter-spacing: .04em;
-    color: var(--champ); width: 44px; height: 40px; border: 0; border-radius: 999px;
+    pointer-events: auto; cursor: pointer; font: inherit; font-size: 12px; font-weight: 500; letter-spacing: .04em;
+    color: var(--champ); width: 38px; height: 32px; border: 0; border-radius: 999px;
     background: rgba(20, 8, 13, .45); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
     box-shadow: inset 0 0 0 1px rgba(246, 227, 191, .3); transition: background .4s, color .4s;
   }
@@ -374,6 +374,21 @@
   @keyframes float { from { transform: translate(0, 0) scale(1); } to { transform: translate(-40px, 60px) scale(1.25); } }
   .book .kicker { color: var(--rose); }
   .book .sub { color: rgba(246, 227, 191, .7); }
+  /* booking (2026-12-12 critique): calmer burgundy, cream title on one line, light pink for the chosen service, gold only on the send button */
+  .book { background: linear-gradient(180deg, #2c101e, #230d18); padding-top: 44px; padding-bottom: 44px; }
+  .book h2 { color: var(--cream); font-size: clamp(32px, 9vw, 56px); margin: 0; white-space: nowrap; }
+  .book .sub { margin: 0 0 16px; font-size: 15.5px; color: rgba(246, 227, 191, .8); }
+  .book .panel { padding: 20px 18px; background: rgba(255, 255, 255, .04); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .book .chips { flex-wrap: nowrap; }
+  .book .chip { flex: 1; padding: 10px 6px; }
+  .book .chip[aria-pressed="true"] { background: #f6d9d2; color: #4a1728; transform: none; }
+  .book .field { margin-bottom: 18px; }
+  .datebox input[type="date"] { color: transparent; cursor: pointer; }
+  .datebox input[type="date"]::-webkit-datetime-edit { color: transparent; }
+  .book .datebox .ph { display: block; color: var(--champ); }
+  .book .datebox.empty .ph { color: rgba(246, 227, 191, .45); }
+  .book input[type="date"]::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+  .book .datebox::after { content: ''; position: absolute; inset-inline-end: 16px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); pointer-events: none; opacity: .7; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f6e3bf' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2.5'/%3E%3Cpath d='M3.5 9.5h17M8 3v4M16 3v4'/%3E%3C/svg%3E") center / contain no-repeat; }
   .panel {
     position: relative; border-radius: 30px; padding: 26px 20px; max-width: 620px;
     background: rgba(255, 255, 255, .07); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px);
@@ -399,7 +414,6 @@
   input[type="date"]::-webkit-date-and-time-value { text-align: start; margin: 0; min-height: 30px; }
   .datebox { position: relative; }
   .datebox .ph { display: none; position: absolute; inset-inline-start: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; color: rgba(246, 227, 191, .45); }
-  @supports (-webkit-touch-callout: none) { .datebox.empty .ph { display: block; } }
   textarea { resize: vertical; min-height: 88px; line-height: 1.7; }
   textarea::placeholder { color: rgba(246, 227, 191, .45); }
   .stepper { display: inline-flex; align-items: center; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(246, 227, 191, .25); }
@@ -475,7 +489,7 @@
   html[dir="ltr"] { --display: "Cormorant Garamond", Georgia, serif; --name: "Cormorant Garamond", Georgia, serif; }
   html[dir="ltr"] .kicker { font-family: var(--latin); font-style: italic; font-weight: 500; font-size: 20px; letter-spacing: .04em; }
   html[dir="ltr"] h2 { font-size: clamp(42px, 11.5vw, 78px); line-height: 1.08; margin-bottom: 14px; letter-spacing: -.01em; }
-  html[dir="ltr"] .hero h1 { font-weight: 500; font-size: clamp(50px, min(14vw, 15vh), 150px); line-height: 1.2; letter-spacing: -.01em; }
+  html[dir="ltr"] .hero h1 { font-weight: 500; font-size: clamp(43px, min(12vw, 12.7vh), 128px); line-height: 1.2; letter-spacing: -.01em; }
   html[dir="ltr"] .nav .mark { font-size: 20px; font-weight: 600; }
   html[dir="ltr"] .marquee span { direction: ltr; font-weight: 600; }
   html[dir="ltr"] .stats b { font-variant-numeric: lining-nums; }
@@ -516,11 +530,95 @@
   }
 
   /* ---------- v3: 3D mannequin, story chapters and the game ---------- */
+  /* every section fills the screen, and scrolling settles on the next one (user request, 2026-12-12) */
+  html { scroll-snap-type: y mandatory; }
+  .fp { min-height: 100vh; min-height: 100svh; box-sizing: border-box; scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column; justify-content: center; }
+  /* courses (2026-12-12 critique): no doll behind, a short card; the picture (media/course.jpg, Somayyh's hand shaping a wave) sits above the text on phones and is left out until the file exists */
+  .courses { color: var(--champ); padding: 56px 0; touch-action: pan-y; }   /* no background of its own: the doll shows above the card */
+  .course-card { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: #3a1528; box-shadow: inset 0 0 0 1px rgba(246, 227, 191, .12), 0 30px 60px -40px #000; }
+  .course-pic { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .course-body { padding: 26px 22px 26px; }
+  .course-body h2 { color: var(--cream); font-size: clamp(30px, 8.4vw, 50px); line-height: 1.4; margin: 0 0 6px; }
+  .course-body p { color: rgba(252, 244, 236, .86); margin: 0 0 22px; }
+  .course-body .btn { width: min(100%, 330px); }
+  .scrolled.at-courses .bar { transform: translateY(110%); }
+  /* courses and the footer share one page (user, 2026-12-12) */
+  .courses.fp { justify-content: space-between; padding: 0; }
+  .course-main { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: 40px 0 22px; }
+  .courses footer { padding: 20px 0 calc(22px + env(safe-area-inset-bottom)); background: rgba(20, 8, 13, .55); box-shadow: inset 0 1px 0 rgba(246, 227, 191, .1); }
+  @media (min-width: 800px) {
+    .course-card { flex-direction: row; align-items: stretch; }
+    .course-pic { width: 44%; aspect-ratio: auto; min-height: 320px; }
+    .course-body { flex: 1; padding: 44px 42px; align-self: center; }
+  }
+  .book { margin-block: 0; }
+  .how { padding: 70px 0; }
+  /* hero: the doll's face and hair stay clear, the text starts where the shading starts, at her shoulders */
+  .has-3d .hero::before, .has-3d .hero-in::after { display: none !important; }
+  .hero-text { position: relative; width: 100%; }
+  .has-3d .hero-text::before { content: ""; position: absolute; z-index: -1; left: -50vw; right: -50vw; top: var(--fade, -80px); bottom: -60px; pointer-events: none; background: linear-gradient(rgba(20, 8, 13, 0), rgba(20, 8, 13, .72) 80px, rgba(20, 8, 13, .93) 52%); }
+  .has-3d .hero-in { padding-bottom: calc(26px + env(safe-area-inset-bottom)); }
+  .hero .where { margin: 2px 0 22px; font-size: 16.5px; color: rgba(246, 227, 191, .92); }
+  .hero .where em { margin-inline: .6em; }
+  .hero .cta { flex-direction: column; align-items: center; gap: 16px; }
+  .hero .cta .btn { flex: none; width: min(100%, 330px); }
+  /* the one gold button: matte, with a softer, slower shine */
+  .btn.matte { background: linear-gradient(180deg, #ecca93, #cf9f5f); background-size: 100% 100%; box-shadow: 0 12px 30px -14px rgba(217, 165, 95, .55), inset 0 1px 0 rgba(255, 255, 255, .32); }
+  .btn.matte::after { background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .26), transparent); animation-duration: 7s; }
+  .btn.matte:hover { box-shadow: 0 16px 36px -14px rgba(217, 165, 95, .7), inset 0 1px 0 rgba(255, 255, 255, .32); }
+  .more { display: inline-flex; align-items: center; gap: 6px; color: var(--champ); font-size: 16px; text-decoration: none; }
+  .more svg { width: 17px; height: 17px; color: var(--gold); transition: transform .4s var(--ease); }
+  .more:hover svg { transform: translateY(3px); }
+  /* work right after the hero, numbers under the photos */
+  .work { padding: 56px 0 40px; border-radius: 0; }
+  .work .wrap h2 { margin-bottom: 2px; }
+  .work .sub { margin-bottom: 0; }
+  .work .flow { padding-block: 22px 26px; --cw: min(58vw, 260px, 34svh); }
+  .work .stats { padding: 4px 0 14px; }
+  .work .flow-more { margin: 0; }
+  /* services (2026-12-12 critique): heading only, the bride card first with a photo from her work, then two short matte burgundy rows */
+  .story { background: radial-gradient(120% 70% at 50% 0%, #4a1830, #1d0a13 72%); padding: 56px 0 40px; }
+  .svc-wrap { width: min(100% - 36px, 560px); }
+  .svc-title { text-align: center; color: var(--cream); font-size: clamp(32px, 9vw, 54px); margin: 0 0 18px; }
+  .story .svcs { grid-template-columns: 1fr; gap: 10px; perspective: none; }
+  .story .svc h3 { font-family: var(--display); font-weight: 600; font-size: 21px; line-height: 1.5; margin: 0; }
+  .story .svc p { font-size: 14.5px; line-height: 1.7; margin: 2px 0 10px; opacity: 1; }
+  .story .svc .svc-go { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 0; border-radius: 0; box-shadow: none; text-decoration: none; font-weight: 500; font-size: 15px; transition: gap .4s var(--ease); }
+  .story .svc .svc-go::after { content: none; }
+  .story .svc .svc-go:hover { gap: 13px; }
+  .svc-go i { font-style: normal; }
+  html[dir="ltr"] .svc-go i { display: inline-block; transform: scaleX(-1); }
+  .svc.bride { display: flex; gap: 14px; padding: 16px; border-radius: 18px; background: linear-gradient(150deg, #fde9df, #f3c9bd); color: #4a1728; box-shadow: 0 24px 40px -30px #000; }
+  .svc.bride .svc-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; padding-block: 4px; }
+  .svc.bride h3 { font-size: 25px; }
+  .svc.bride p { color: rgba(74, 23, 40, .82); }
+  .svc.bride .svc-go { color: #8a2f4f; }
+  .svc-pic { flex: none; width: 36%; max-width: 170px; min-height: 150px; border-radius: 12px; overflow: hidden; }
+  .svc-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 42% 20%; transform: scale(1.45); transform-origin: 42% 22%; }
+  .svc.row { display: flex; flex-direction: column; padding: 13px 18px 14px; border-radius: 10px; background: #3a1528; color: var(--cream); box-shadow: inset 0 0 0 1px rgba(246, 227, 191, .12); }
+  .svc.row p { color: rgba(252, 244, 236, .86); }
+  .svc.row .svc-go { color: #e7bd78; }
+  @media (max-width: 799px) {
+    .work, .story, .how { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+    .work .flow-nav { display: none; }
+  }
+  @media (max-width: 799px) and (max-height: 760px) {
+    .work { padding-top: 30px; }
+    .work .wrap h2 { font-size: 34px; }
+    .work .sub { font-size: 15px; line-height: 1.7; }
+    .work .flow { padding-block: 16px 18px; --cw: min(58vw, 29svh); }
+    .work .stats b { font-size: 25px; }
+    .work .stats div > span { font-size: 12.5px; }
+    .story { padding-top: 26px; }
+    .svc-title { font-size: 30px; margin-bottom: 12px; }
+    .svc-pic { min-height: 128px; }
+    .story .svc p { font-size: 14px; line-height: 1.6; margin-bottom: 6px; }
+  }
   .hero, .salon { touch-action: pan-y; }
   .has-3d .hero-in { justify-content: flex-end; padding-bottom: 8px; z-index: 1; }
   .has-3d .hero::before { content: ""; position: absolute; inset: 20% 0 0 0; background: linear-gradient(rgba(20, 8, 13, 0), rgba(20, 8, 13, .6) 30%, rgba(20, 8, 13, .92) 56%, rgba(20, 8, 13, .86) 78%, rgba(20, 8, 13, 0)); pointer-events: none; }   /* fades out at the foot too, so no hard edge crosses the doll when the page scrolls */
   .has-3d .hero .lead { margin-bottom: 18px; }
-  .has-3d .hero h1 { font-size: clamp(50px, min(14.5vw, 12vh), 132px); line-height: 1.35; }
+  .has-3d .hero h1 { font-size: clamp(43px, min(12.3vw, 10.2vh), 112px); line-height: 1.35; }   /* about 15% smaller than before (user, 2026-12-12) */
   .has-3d .hero .hint { display: none; }
   .has-3d .marquee span { font-size: clamp(30px, 8vw, 70px); text-shadow: 0 2px 14px rgba(20, 8, 13, .9); }
   .has-3d .finale { position: relative; align-items: end; padding-bottom: 120px; }
@@ -548,24 +646,29 @@
   .no-3d .salon { display: none; }
   .at-game .bar { transform: translateY(110%); }
   .panel { position: relative; width: min(100%, 470px); margin: 0 auto; padding: 16px 14px 14px; border-radius: 28px; background: rgba(34, 12, 22, .74); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(246, 227, 191, .22), 0 30px 60px -30px #000; }
-  /* the game (layout from the user's mockup, 2026-12-12): title and challenge on top, the doll, front/back under her, a bottom sheet with tabs */
+  /* the game (layout from the user's mockup, 2026-12-12): title and challenge on top, the doll, turn arrows at her sides, a bottom sheet with tabs */
   .g-col { position: relative; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
   .g-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(12px + env(safe-area-inset-top)) 6px 0; margin-bottom: auto; }
   .g-title { margin: 0; font-family: var(--display); font-weight: 600; font-size: 27px; line-height: 1.3; color: var(--cream); text-shadow: 0 2px 18px #14080d; }
   .g-play { display: inline-flex; align-items: center; gap: 8px; flex: none; font: inherit; font-size: 15px; padding: 9px 18px; border-radius: 999px; border: 0; cursor: pointer; color: var(--champ); background: rgba(34, 12, 22, .45); box-shadow: inset 0 0 0 1.5px rgba(217, 165, 95, .75); transition: background .3s, color .3s; }
   .g-play svg { width: 19px; height: 19px; color: var(--gold); }
-  .playing .g-view { visibility: hidden; }
-  .playing .g-play { background: var(--champ); color: #2a1208; }
-  .playing .g-play svg { color: #2a1208; }
-  .g-shot { position: absolute; top: 38%; inset-inline-end: 6px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; color: var(--champ); cursor: pointer; text-shadow: 0 1px 10px #14080d; }
-  .g-shot i { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: rgba(60, 22, 40, .6); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(246, 227, 191, .22), 0 10px 24px -12px #000; }
-  .g-shot svg { width: 25px; height: 25px; }
-  .g-view { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0 0 8px; }
-  .g-turn { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; color: rgba(246, 227, 191, .75); cursor: pointer; }
-  .g-turn svg { width: 30px; height: 30px; }
-  .g-side { display: flex; padding: 4px; border-radius: 999px; background: rgba(34, 12, 22, .5); box-shadow: inset 0 0 0 1px rgba(246, 227, 191, .25); }
-  .g-side button { min-width: 82px; padding: 6px 16px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 15px; color: rgba(246, 227, 191, .7); cursor: pointer; transition: background .3s, color .3s; }
-  .g-side button[aria-pressed="true"] { background: linear-gradient(160deg, #8a3d5e, #5e2540); color: var(--cream); font-weight: 600; }
+  .g-play .i-stop, .playing .g-play .i-go { display: none; }
+  .playing .g-play .i-stop { display: block; }
+  /* in the challenge the title row turns into the challenge bar: trophy and name, points, stop (user's mockup, 2026-12-12) */
+  .g-title { display: flex; align-items: center; gap: 8px; }
+  .g-tro { display: none; flex: none; width: 30px; height: 30px; color: var(--gold); }
+  .playing .g-tro { display: block; }
+  .playing .g-title { font-size: 23px; white-space: nowrap; }
+  .playing .g-play { padding: 8px 15px; }
+  .g-pts { display: none; align-items: center; gap: 7px; margin: 0; font-size: 19px; color: var(--cream); }
+  .g-pts svg { width: 22px; height: 22px; fill: var(--gold); }
+  .g-pts b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .playing .g-pts { display: flex; }
+  .playing .g-book { display: none; }
+  /* turn arrows on both sides of the doll; salon.js keeps them beside her as the camera moves */
+  .g-arrow { position: fixed; left: 0; top: 0; z-index: 2; display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--cream); filter: drop-shadow(0 2px 8px #14080d); opacity: 0; visibility: hidden; transition: opacity .4s, visibility .4s; }
+  .g-arrow svg { width: 50px; height: 50px; }
+  .at-game .g-arrow { opacity: 1; visibility: visible; }
   /* the sheet */
   #g-panel { width: auto; margin: 0 -10px; padding: 2px 16px calc(12px + env(safe-area-inset-bottom)); border-radius: 30px 30px 0 0; background: linear-gradient(180deg, rgba(58, 20, 38, .94), rgba(30, 10, 20, .97)); box-shadow: inset 0 1px 0 rgba(246, 227, 191, .22), 0 -20px 50px -30px #000; }
   .g-tabs { display: flex; margin: 0 0 8px; border-bottom: 1px solid rgba(246, 227, 191, .2); }
@@ -608,24 +711,22 @@
   .g-book { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 54px; padding: 8px 18px; border: 0; border-radius: 999px; font: inherit; font-family: var(--display); font-weight: 700; font-size: 19px; color: #2a1208; cursor: pointer; background: linear-gradient(180deg, #fbefd6, #ecd3a5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 14px 30px -16px rgba(236, 211, 165, .8); }
   .g-book svg { width: 26px; height: 26px; }
   /* the bride challenge */
-  #g-mission { position: absolute; bottom: calc(100% + 8px); left: 14px; right: 14px; z-index: 2; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); padding: 10px 12px; border-radius: 18px; background: linear-gradient(rgba(217, 165, 95, .14), rgba(217, 165, 95, .14)), rgba(42, 15, 28, .92); box-shadow: inset 0 0 0 1px rgba(217, 165, 95, .5); }
+  #g-mission { padding: 0 6px; margin: 0 0 14px; }
   .g-mrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  #g-ask { margin: 0; font-weight: 500; font-size: 14.5px; }
-  .g-dots { display: flex; gap: 5px; }
-  .g-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(246, 227, 191, .22); }
-  .g-dots i.done { background: var(--gold); }
-  .g-dots i.now { background: var(--champ); box-shadow: 0 0 0 3px rgba(246, 227, 191, .18); }
-  .g-wants { list-style: none; margin: 8px 0 0; padding: 0; display: flex; gap: 6px; }
-  .g-wants li { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 7px 8px; border-radius: 12px; font-size: 12.5px; background: rgba(20, 8, 13, .4); box-shadow: inset 0 0 0 1px rgba(246, 227, 191, .14); transition: background .3s, box-shadow .3s; }
-  .g-wants li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .g-wants li .mk { position: static; flex: none; width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(246, 227, 191, .4); }
-  .g-wants li .dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--sw); box-shadow: 0 0 0 1px rgba(255, 255, 255, .5); }
-  .g-wants li.ok { background: rgba(217, 165, 95, .22); box-shadow: inset 0 0 0 1px var(--gold); }
-  .g-wants li.ok .mk { box-shadow: none; }
-  .g-bar { height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .14); margin-top: 9px; overflow: hidden; }
-  #g-time { display: block; height: 100%; background: var(--foil); background-size: 200% 100%; transform-origin: right; }
+  #g-ask { margin: 0; font-family: var(--display); font-weight: 600; font-size: 20px; color: var(--cream); text-shadow: 0 2px 14px #14080d; }
+  .g-clock { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--gold); }
+  .g-clock svg { width: 25px; height: 25px; }
+  .g-clock b { font-size: 23px; font-weight: 700; letter-spacing: .02em; font-variant-numeric: tabular-nums; direction: ltr; }
+  .g-bar { height: 6px; border-radius: 3px; background: rgba(246, 227, 191, .16); margin-top: 10px; overflow: hidden; }
+  #g-time { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #e9b866, #f3cf86); transform-origin: right; }
   html[dir="ltr"] #g-time { transform-origin: left; }
-  #g-score { margin: 6px 0 0; font-size: 12px; opacity: .72; }
+  .g-wants { list-style: none; margin: 14px 0 0; padding: 0; display: flex; gap: 6px; }
+  .g-wants li { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 10px 9px; min-height: 48px; box-sizing: border-box; border-radius: 16px; font-size: 14.5px; line-height: 1.3; color: var(--cream); background: rgba(34, 12, 22, .35); box-shadow: inset 0 0 0 1px rgba(246, 227, 191, .3); transition: background .3s, box-shadow .3s; }
+  .g-wants li span { min-width: 0; overflow-wrap: anywhere; }
+  .g-wants li .mk { position: static; flex: none; width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1.6px rgba(246, 227, 191, .75); }
+  .g-wants li .dot { flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--sw); box-shadow: 0 0 0 1px rgba(255, 255, 255, .4); }
+  .g-wants li.ok { background: rgba(217, 165, 95, .2); box-shadow: inset 0 0 0 1px var(--gold); }
+  .g-wants li.ok .mk { position: static; width: 20px; height: 20px; box-shadow: none; background-size: 13px; }
   .pop { animation: gpop .5s var(--ease); }
   @keyframes gpop { 0% { transform: scale(.94); } 50% { transform: scale(1.04); } 100% { transform: none; } }
   #g-result { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; text-align: center; padding: 18px; border-radius: 26px; background: radial-gradient(120% 90% at 50% 0%, #4a1830, #1f0a13 70%); box-shadow: inset 0 0 0 1px rgba(217, 165, 95, .5); }
@@ -641,24 +742,20 @@
     .has-3d .finale::before { display: none; }
     .has-3d .hero-in { justify-content: center; align-items: flex-start; text-align: start; width: 54%; padding-inline: 7vw 0; padding-bottom: 26px; }
     .has-3d .hero .lead { margin-inline: 0; }
-    .has-3d .hero .cta { justify-content: flex-start; }
+    .has-3d .hero .cta { justify-content: flex-start; flex-direction: row; gap: 26px; }
+    .has-3d .hero .cta .btn { width: auto; }
+    .has-3d .hero-text::before { display: none; }
     .has-3d .hero h1 .clip:first-child { margin-inline-start: 0; }
-    .story-head { text-align: start; padding-inline: 7vw; width: 54%; }
     .chapter { align-items: center; justify-content: flex-start; padding: 0 7vw; }
     .salon { flex-direction: row; align-items: center; justify-content: flex-start; padding: 0 7vw; }
     .panel { margin: 0; }
     .g-col { width: 470px; min-height: 0; padding: 40px 0; }
     .g-top { margin: 0 0 14px; padding: 0 4px; }
     .g-title { font-size: 34px; }
-    .g-view { justify-content: flex-start; margin: 0 0 14px; }
-    .g-shot { position: static; flex-direction: row; margin-inline-start: auto; font-size: 14px; }
-    .g-shot i { width: 44px; height: 44px; }
-    .g-shot svg { width: 21px; height: 21px; }
+    .playing .g-title { font-size: 30px; }
     #g-panel { margin: 0; padding: 6px 20px 20px; border-radius: 30px; }
     .g-opts { margin: 0 -20px; padding-inline: 20px; scroll-padding-inline: 20px; }
-    #g-mission { position: static; margin-bottom: 10px; }
     .g-opt { width: 80px; }
-    .playing .g-view { visibility: visible; }
   }
 </style>
 </head>
@@ -675,86 +772,93 @@
 <header class="nav">
   <div class="wrap">
     <a class="mark" href="#top" aria-label="سمية عابد، أعلى الصفحة"><i></i><span data-t>سمية عابد</span></a>
-    <span class="nav-end"><button type="button" class="lang" data-lang="short" aria-label="English">EN</button><a class="go" href="#book" data-t>احجزي موعد</a></span>
+    <span class="nav-end"><button type="button" class="lang" data-lang="short" aria-label="English">EN</button></span>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero" style="padding:0" data-look="hero" data-spin>
+  <section class="hero fp" style="padding:0" data-look="hero" data-spin>
     <div class="hero-in">
-      <i class="star tw" aria-hidden="true"></i><i class="star tw" aria-hidden="true"></i><i class="star tw" aria-hidden="true"></i><i class="star tw" aria-hidden="true"></i>
-      <p class="tag" data-h style="--d:.75s">Hair Stylist</p>
-      <h1 aria-label="سمية عابد"><span class="clip"><span class="foil-text" style="--d:.85s" data-t>سـمـيـة</span></span> <span class="clip"><span class="foil-text" style="--d:1s" data-t>عابد</span></span></h1>
-      <p class="where" data-h style="--d:1.2s"><span data-t>مختصة تساريح</span><em>✦</em><span data-t>المدينة المنورة</span></p>
-      <p class="lead" data-h style="--d:1.35s" data-t>تساريح عرايس ومناسبات، ودورات تساريح. احجزي موعدك برسالة واتساب</p>
-      <div class="cta" data-h style="--d:1.5s">
-        <a class="btn" data-wa="السلام عليكم سمية، أبغى أحجز موعد تسريحة" href="https://wa.me/966506467665"><svg><use href="#wa"/></svg><span data-t>احجزي على الواتساب</span></a>
-        <a class="btn line" href="#work" data-t>شوفي شغلي</a>
-      </div>
-      <div class="hint" data-h style="--d:1.9s" aria-hidden="true"></div>
-    </div>
-    <div class="marquee" aria-hidden="true">
-      <div class="track">
-        <span data-t>تساريح عرايس</span><i class="star"></i><span data-t>مناسبات</span><i class="star"></i><span data-t>دورات</span><i class="star"></i><span data-t>عرايس</span><i class="star"></i><span data-t>تساريح مناسبات</span><i class="star"></i><span data-t>دورات تساريح</span><i class="star"></i>
-        <span data-t>تساريح عرايس</span><i class="star"></i><span data-t>مناسبات</span><i class="star"></i><span data-t>دورات</span><i class="star"></i><span data-t>عرايس</span><i class="star"></i><span data-t>تساريح مناسبات</span><i class="star"></i><span data-t>دورات تساريح</span><i class="star"></i>
+      <div class="hero-text">
+        <h1 aria-label="سمية عابد"><span class="clip"><span class="foil-text" style="--d:.85s" data-t>سـمـيـة</span></span> <span class="clip"><span class="foil-text" style="--d:1s" data-t>عابد</span></span></h1>
+        <p class="where" data-h style="--d:1.15s"><span data-t>تساريح عرايس ومناسبات</span><em>·</em><span data-t>المدينة المنورة</span></p>
+        <div class="cta" data-h style="--d:1.3s">
+          <a class="btn matte" data-wa="السلام عليكم سمية، أبغى أحجز موعد تسريحة" href="https://wa.me/966506467665"><svg><use href="#wa"/></svg><span data-t>احجزي على الواتساب</span></a>
+          <a class="more" href="#work"><span data-t>شوفي شغلي</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6.5 13.5L12 19l5.5-5.5"/></svg></a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="story" id="services">
-    <div class="story-head" data-r>
-      <p class="kicker" data-t>الخدمات</p>
-      <h2><span class="clip"><span data-t>وش أقدم</span></span></h2>
-      <p class="sub" data-t>اختاري اللي يناسبك وراسليني مباشرة</p>
+  <section id="work" class="work sheet fp">
+    <div class="wrap" data-r>
+      <h2><span class="clip"><span data-t>من شغلي</span></span></h2>
+      <p class="sub" data-t>تساريح سويتها لعرايس وبنات في مناسباتهم. اسحبي، واضغطي على أي تسريحة تكبر</p>
     </div>
-    <div class="chapter" data-look="bride">
-      <div class="svc s1" data-r="flip"><div class="tilt">
-            <div class="no">01</div>
+    <div class="flow" id="flow" data-r="zoom">
+      <figure class="shot"><div class="card"><div class="frame"><div class="pic"><img src="media/p-bun.jpg" data-full="media/p-bun-full.jpg" data-ar="0.7500" width="900" height="1125" alt="رفعة عالية من الخلف" loading="lazy"></div></div><figcaption data-t>رفعة عالية</figcaption></div></figure>
+      <figure class="shot"><div class="card"><div class="frame"><div class="pic"><img src="media/p-fringe.jpg" data-full="media/p-fringe-full.jpg" data-ar="0.7500" width="900" height="1125" alt="رفعة عالية مع غرة وخصل على الوجه" loading="lazy"></div></div><figcaption data-t>رفعة مع غرة</figcaption></div></figure>
+      <figure class="shot"><div class="card"><div class="frame"><div class="pic"><img src="media/p-garden.jpg" data-full="media/p-garden-full.jpg" data-ar="0.6663" width="900" height="1125" alt="عروسة بشعر مفرود وويفي ناعم" loading="lazy"></div></div><figcaption data-t>ويفي ناعم</figcaption></div></figure>
+      <figure class="shot"><div class="card"><div class="frame"><div class="pic"><img src="media/p-window.jpg" data-full="media/p-window-full.jpg" data-ar="0.6575" width="900" height="1125" alt="عروسة بتسريحة ويفي هوليوود على الجنب" loading="lazy"></div></div><figcaption data-t>ويفي هوليوود</figcaption></div></figure>
+      <figure class="shot"><div class="card"><div class="frame"><div class="pic"><img src="media/p-tiara.jpg" data-full="media/p-tiara-full.jpg" data-ar="0.7350" width="900" height="1125" alt="عروسة بشنيون منخفض وتاج لولو" loading="lazy"></div></div><figcaption data-t>شنيون مع تاج</figcaption></div></figure>
+      <figure class="shot"><div class="card"><div class="frame"><div class="pic"><img src="media/p-veil.jpg" data-full="media/p-veil-full.jpg" data-ar="0.7500" width="900" height="1125" alt="عروسة بشعر مشدود وطرحة بالورد" loading="lazy"></div></div><figcaption data-t>عروسة بالطرحة</figcaption></div></figure>
+      <figure class="shot"><div class="card"><div class="frame"><div class="pic"><img src="media/p-waves.jpg" data-full="media/p-waves-full.jpg" data-ar="0.7500" width="900" height="1125" alt="ويفي على شعر طويل غامق من الخلف" loading="lazy"></div></div><figcaption data-t>ويفي طويل</figcaption></div></figure>
+      <figure class="shot"><div class="card"><div class="frame"><div class="pic"><img src="media/p-curly.jpg" data-full="media/p-curly-full.jpg" data-ar="0.5625" width="900" height="1125" alt="رفعة كيرلي مع خصل نازلة" loading="lazy"></div></div><figcaption data-t>رفعة كيرلي</figcaption></div></figure>
+      <figure class="shot"><div class="card"><div class="frame"><div class="pic"><img src="media/p-tendrils.jpg" data-full="media/p-tendrils-full.jpg" data-ar="0.5625" width="900" height="1125" alt="رفعة مع خصل ويفي من الخلف" loading="lazy"></div></div><figcaption data-t>رفعة بخصل ويفي</figcaption></div></figure>
+    </div>
+    <div class="flow-nav" data-r>
+      <button type="button" id="prev" aria-label="الصورة السابقة" data-t>→</button>
+      <button type="button" id="next" aria-label="الصورة التالية" data-t>←</button>
+    </div>
+    <div class="stats" aria-label="أرقام من تيك توك">
+      <div class="wrap">
+        <div data-r><b><i data-t data-en="">+</i><span data-count="5.2" data-dec="1">5.2</span><small data-t>مليون</small></b><span data-t>مشاهدة في تيك توك</span></div>
+        <div data-r style="--d:.12s"><b><span data-count="131">131</span><small data-t>ألف</small></b><span data-t>إعجاب</span></div>
+        <div data-r style="--d:.24s"><b><i data-t data-en="">+</i><span data-count="8800" data-sep="1">8,800</span><i data-t data-en="+"></i></b><span data-t>متابع</span></div>
+      </div>
+    </div>
+    <p class="flow-more" data-r><a href="https://www.tiktok.com/@somayyh_artist" target="_blank" rel="noopener" data-t>تيك توك</a><i class="star" aria-hidden="true"></i><a href="https://www.instagram.com/somayyh_artist" target="_blank" rel="noopener" data-t>انستقرام</a></p>
+  </section>
+
+  <section class="story fp" id="services">
+    <div class="wrap svc-wrap">
+      <h2 class="svc-title" data-r><span class="clip"><span data-t>وش أقدم</span></span></h2>
+      <div class="svcs">
+        <div class="svc bride" data-r>
+          <div class="svc-txt">
             <h3 data-t>تساريح عرايس</h3>
             <p data-t>تسريحة يوم الزواج وتركيب الطرحة</p>
-            <a data-wa="السلام عليكم سمية، أبغى أحجز تسريحة عروسة" href="https://wa.me/966506467665" data-t>احجزي تسريحة عروسة</a>
-          </div></div>
-    </div>
-    <div class="chapter" data-look="party">
-      <div class="svc s2" data-r="flip"><div class="tilt">
-            <div class="no">02</div>
-            <h3 data-t>تساريح مناسبات</h3>
-            <p data-t>للملكة والخطوبة والتخرج والعزايم، لك ولأخواتك وصديقاتك</p>
-            <a data-wa="السلام عليكم سمية، أبغى أحجز تسريحة لمناسبة" href="https://wa.me/966506467665" data-t>احجزي تسريحة مناسبة</a>
-          </div></div>
-    </div>
-    <div class="chapter" data-look="course">
-      <div class="svc s4" data-r="flip"><div class="tilt">
-            <div class="no">03</div>
-            <h3 data-t>دورات تساريح</h3>
-            <p data-t>دورات تتعلمين فيها التساريح. التفاصيل والمواعيد على الواتساب</p>
-            <a data-wa="السلام عليكم سمية، أبغى أعرف تفاصيل دورات التساريح ومواعيدها" href="https://wa.me/966506467665" data-t>اسألي عن الدورات</a>
-          </div></div>
+            <a class="svc-go" href="#book" data-pick="تسريحة عروسة"><span data-t>احجزي للعروس</span><i aria-hidden="true">←</i></a>
+          </div>
+          <div class="svc-pic"><img src="media/p-veil.jpg" width="900" height="1125" alt="عروسة بشعر مشدود وطرحة بالورد من شغل سمية" loading="lazy"></div>
+        </div>
+        <div class="svc row" data-r style="--d:.08s">
+          <h3 data-t>تساريح مناسبات</h3>
+          <p data-t>للملكة والخطوبة والتخرج والعزايم، لك ولأخواتك وصديقاتك</p>
+          <a class="svc-go" href="#book" data-pick="تسريحة مناسبة"><span data-t>احجزي لمناسبة</span><i aria-hidden="true">←</i></a>
+        </div>
+        <div class="svc row" data-r style="--d:.16s">
+          <h3 data-t>دورات تساريح</h3>
+          <p data-t>دورات تتعلمين فيها التساريح. التفاصيل والمواعيد على الواتساب</p>
+          <a class="svc-go" href="#book" data-pick="دورة تساريح"><span data-t>اسألي عن الدورات</span><i aria-hidden="true">←</i></a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="salon" id="salon" data-look="game" data-spin>
+  <section class="salon fp" id="salon" data-look="game" data-spin>
     <div class="g-col">
       <div class="g-top">
-        <h2 class="g-title" data-en="Somayyh's salon">صالون سمية</h2>
-        <button type="button" class="g-play" id="g-play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 3.6M16 6h2.5a2.5 2.5 0 0 1-2.6 3.6M12 13v3.5M9 20h6M10 16.5h4"/></svg><span id="g-play-t">تحدي العروسة</span></button>
+        <h2 class="g-title"><svg class="g-tro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 3.6M16 6h2.5a2.5 2.5 0 0 1-2.6 3.6M12 13v3.5M9 20h6M10 16.5h4"/></svg><span id="g-title-t">صالون سمية</span></h2>
+        <p class="g-pts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><b id="g-pts-n">0</b></p>
+        <button type="button" class="g-play" id="g-play"><svg class="i-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 3.6M16 6h2.5a2.5 2.5 0 0 1-2.6 3.6M12 13v3.5M9 20h6M10 16.5h4"/></svg><svg class="i-stop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2"/></svg><span id="g-play-t">تحدي العروسة</span></button>
       </div>
-      <div class="g-view">
-        <button type="button" class="g-turn" id="g-turn-a" aria-label="لفيها" data-en-label="Turn her"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 13.5C6 8.5 13.5 6.2 18.6 10.4"/><path d="M19.4 5.9l-.6 4.7-4.6-.9"/></svg></button>
-        <div class="g-side" role="group">
-          <button type="button" data-side="front" aria-pressed="true"><span data-en="Front">أمام</span></button>
-          <button type="button" data-side="back" aria-pressed="false"><span data-en="Back">خلف</span></button>
-        </div>
-        <button type="button" class="g-turn" id="g-turn-b" aria-label="لفيها" data-en-label="Turn her"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 13.5C18 8.5 10.5 6.2 5.4 10.4"/><path d="M4.6 5.9l.6 4.7 4.6-.9"/></svg></button>
-        <button type="button" class="g-shot" id="g-shot"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i><span data-en="Save picture">حفظ صورة</span></button>
+      <div id="g-mission" hidden>
+        <div class="g-mrow"><p id="g-ask"></p><p class="g-clock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><b id="g-left">00:00</b></p></div>
+        <div class="g-bar"><i id="g-time"></i></div>
+        <ul class="g-wants" id="g-wants"></ul>
       </div>
       <div class="panel" id="g-panel">
-        <div id="g-mission" hidden>
-          <div class="g-mrow"><p id="g-ask"></p><div class="g-dots" id="g-dots"></div></div>
-          <ul class="g-wants" id="g-wants"></ul>
-          <div class="g-bar"><i id="g-time"></i></div>
-          <p id="g-score"></p>
-        </div>
         <div class="g-tabs" role="tablist">
         <button type="button" class="g-tab" role="tab" data-tab="style"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c-4.1 0-7 3.2-7 7.3v3.4c0 2.8.9 4.8 2.6 6.3M12 3.5c4.1 0 7 3.2 7 7.3v3.4c0 2.8-.9 4.8-2.6 6.3"/><path d="M8.5 7.5c1.3 2.6 4 3.8 7.5 3.8"/></svg><span data-en="Style">التسريحة</span></button>
         <button type="button" class="g-tab" role="tab" data-tab="color"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3.6 4.3 6 7.4 6 10.5a6 6 0 0 1-12 0c0-3.1 2.4-6.2 6-10.5z"/><path d="M9.2 14.6a2.9 2.9 0 0 0 2.4 2.5"/></svg><span data-en="Hair colour">لون الشعر</span></button>
@@ -775,66 +879,31 @@
         </div></div>
       </div>
     </div>
+    <button type="button" class="g-arrow" id="g-turn-r" aria-label="لفيها يمين" data-en-label="Turn her right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15.5C6.2 9.8 13.6 7.6 19 11.6"/><path d="M19.7 6.9l-.5 4.9-4.8-.9"/></svg></button>
+    <button type="button" class="g-arrow" id="g-turn-l" aria-label="لفيها يسار" data-en-label="Turn her left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15.5C17.8 9.8 10.4 7.6 5 11.6"/><path d="M4.3 6.9l.5 4.9 4.8-.9"/></svg></button>
   </section>
 
-  <div class="sheet">
-    <section class="stats" aria-label="أرقام من تيك توك">
-      <div class="wrap">
-        <div data-r><b><i data-t data-en="">+</i><span data-count="5.2" data-dec="1">5.2</span><small data-t>مليون</small></b><span data-t>مشاهدة في تيك توك</span></div>
-        <div data-r style="--d:.12s"><b><span data-count="131">131</span><small data-t>ألف</small></b><span data-t>إعجاب</span></div>
-        <div data-r style="--d:.24s"><b><i data-t data-en="">+</i><span data-count="8800" data-sep="1">8,800</span><i data-t data-en="+"></i></b><span data-t>متابع</span></div>
-      </div>
-    </section>
-
-    <section id="work" class="work">
-      <div class="wrap" data-r>
-        <p class="kicker" data-t>أعمالي</p>
-        <h2><span class="clip"><span data-t>من شغلي</span></span></h2>
-        <p class="sub" data-t>تساريح سويتها لعرايس وبنات في مناسباتهم. اسحبي، واضغطي على أي تسريحة تكبر</p>
-      </div>
-      <div class="flow" id="flow" data-r="zoom">
-        <figure class="shot"><div class="card"><div class="frame"><div class="pic"><img src="media/p-bun.jpg" data-full="media/p-bun-full.jpg" data-ar="0.7500" width="900" height="1125" alt="رفعة عالية من الخلف" loading="lazy"></div></div><figcaption data-t>رفعة عالية</figcaption></div></figure>
-        <figure class="shot"><div class="card"><div class="frame"><div class="pic"><img src="media/p-fringe.jpg" data-full="media/p-fringe-full.jpg" data-ar="0.7500" width="900" height="1125" alt="رفعة عالية مع غرة وخصل على الوجه" loading="lazy"></div></div><figcaption data-t>رفعة مع غرة</figcaption></div></figure>
-        <figure class="shot"><div class="card"><div class="frame"><div class="pic"><img src="media/p-garden.jpg" data-full="media/p-garden-full.jpg" data-ar="0.6663" width="900" height="1125" alt="عروسة بشعر مفرود وويفي ناعم" loading="lazy"></div></div><figcaption data-t>ويفي ناعم</figcaption></div></figure>
-        <figure class="shot"><div class="card"><div class="frame"><div class="pic"><img src="media/p-window.jpg" data-full="media/p-window-full.jpg" data-ar="0.6575" width="900" height="1125" alt="عروسة بتسريحة ويفي هوليوود على الجنب" loading="lazy"></div></div><figcaption data-t>ويفي هوليوود</figcaption></div></figure>
-        <figure class="shot"><div class="card"><div class="frame"><div class="pic"><img src="media/p-tiara.jpg" data-full="media/p-tiara-full.jpg" data-ar="0.7350" width="900" height="1125" alt="عروسة بشنيون منخفض وتاج لولو" loading="lazy"></div></div><figcaption data-t>شنيون مع تاج</figcaption></div></figure>
-        <figure class="shot"><div class="card"><div class="frame"><div class="pic"><img src="media/p-veil.jpg" data-full="media/p-veil-full.jpg" data-ar="0.7500" width="900" height="1125" alt="عروسة بشعر مشدود وطرحة بالورد" loading="lazy"></div></div><figcaption data-t>عروسة بالطرحة</figcaption></div></figure>
-        <figure class="shot"><div class="card"><div class="frame"><div class="pic"><img src="media/p-waves.jpg" data-full="media/p-waves-full.jpg" data-ar="0.7500" width="900" height="1125" alt="ويفي على شعر طويل غامق من الخلف" loading="lazy"></div></div><figcaption data-t>ويفي طويل</figcaption></div></figure>
-        <figure class="shot"><div class="card"><div class="frame"><div class="pic"><img src="media/p-curly.jpg" data-full="media/p-curly-full.jpg" data-ar="0.5625" width="900" height="1125" alt="رفعة كيرلي مع خصل نازلة" loading="lazy"></div></div><figcaption data-t>رفعة كيرلي</figcaption></div></figure>
-        <figure class="shot"><div class="card"><div class="frame"><div class="pic"><img src="media/p-tendrils.jpg" data-full="media/p-tendrils-full.jpg" data-ar="0.5625" width="900" height="1125" alt="رفعة مع خصل ويفي من الخلف" loading="lazy"></div></div><figcaption data-t>رفعة بخصل ويفي</figcaption></div></figure>
-      </div>
-      <div class="flow-nav" data-r>
-        <button type="button" id="prev" aria-label="الصورة السابقة" data-t>→</button>
-        <button type="button" id="next" aria-label="الصورة التالية" data-t>←</button>
-      </div>
-      <p class="flow-more" data-r><a href="https://www.tiktok.com/@somayyh_artist" target="_blank" rel="noopener" data-t>تيك توك</a><i class="star" aria-hidden="true"></i><a href="https://www.instagram.com/somayyh_artist" target="_blank" rel="noopener" data-t>انستقرام</a></p>
-    </section>
-
-  </div>
-
-  <section id="book" class="book">
-    <div class="blob a"></div><div class="blob b"></div>
+  <section id="book" class="book fp">
     <div class="wrap">
       <div data-r>
-        <p class="kicker" data-t>الحجز</p>
-        <h2><span class="clip"><span class="foil-text" data-t>جهزي طلبك في دقيقة</span></span></h2>
-        <p class="sub" data-t>عبي التفاصيل ويوصلني طلبك مباشرة</p>
+        <h2 data-t>جهزي طلبك</h2>
+        <p class="sub" data-t>اختاري الخدمة وعبي بياناتك وأرد عليك</p>
       </div>
       <form class="panel" id="form" data-r="flip">
         <div class="field">
           <span class="label" data-t>ايش طلبك؟</span>
           <div class="chips" id="types">
-            <button type="button" class="chip" aria-pressed="true" data-type="تسريحة عروسة" data-t>تسريحة عروسة</button>
-            <button type="button" class="chip" aria-pressed="false" data-type="تسريحة مناسبة" data-t>تسريحة مناسبة</button>
-            <button type="button" class="chip" aria-pressed="false" data-type="دورة تساريح" data-t>دورة تساريح</button>
+            <button type="button" class="chip" aria-pressed="true" data-type="تسريحة عروسة" data-t>عروس</button>
+            <button type="button" class="chip" aria-pressed="false" data-type="تسريحة مناسبة" data-t>مناسبة</button>
+            <button type="button" class="chip" aria-pressed="false" data-type="دورة تساريح" data-t>دورة</button>
           </div>
         </div>
         <div class="field" id="f-date">
           <label for="date"><span id="date-label" data-t>تاريخ المناسبة</span> <small data-t>(اختياري)</small></label>
-          <div class="datebox empty"><input type="date" id="date"><span class="ph" aria-hidden="true" data-t>اختاري التاريخ</span></div>
+          <div class="datebox empty"><input type="date" id="date"><span class="ph" id="date-ph" aria-hidden="true">اختاري التاريخ</span></div>
         </div>
         <div class="field" id="f-count">
-          <span class="label" data-t>كم شخص؟</span>
+          <span class="label" data-t>كم تسريحة؟</span>
           <div class="stepper">
             <button type="button" id="plus" aria-label="زيادة العدد">+</button>
             <output id="count" aria-live="polite">1</output>
@@ -858,7 +927,7 @@
           <textarea id="note" maxlength="600" placeholder="مثلا: طول شعرك، أو شكل التسريحة اللي في بالك"></textarea>
         </div>
         <input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-        <button type="submit" class="btn" id="send"><span data-t>ارسلي الطلب</span></button>
+        <button type="submit" class="btn matte" id="send"><span data-t>ارسلي الطلب</span></button>
         <p class="note" id="form-note" data-t>أرد عليك على جوالك بالمواعيد المتاحة والسعر</p>
         <div class="fail" id="fail" role="alert" hidden>
           <p data-t>ما قدرنا نرسل طلبك الحين. جربي مرة ثانية، أو ارسليه واتساب</p>
@@ -874,7 +943,7 @@
     </div>
   </section>
 
-  <section id="how" class="how">
+  <section id="how" class="how fp">
     <div class="wrap">
       <div data-r>
         <p class="kicker" data-t>الخطوات</p>
@@ -889,29 +958,31 @@
     </div>
   </section>
 
-  <section id="courses" class="finale" data-look="end">
-    <div class="wrap" data-r>
-      <i class="star big" aria-hidden="true"></i>
-      <p class="kicker" data-t>الدورات</p>
-      <h2><span class="clip"><span class="foil-text" data-t>تبغين تتعلمين التساريح؟</span></span></h2>
-      <p data-t>أقدم دورات في التساريح. راسليني وأعطيك التفاصيل والمواعيد الجاية</p>
-      <a class="btn" data-wa="السلام عليكم سمية، أبغى أعرف تفاصيل دورات التساريح ومواعيدها" href="https://wa.me/966506467665"><svg><use href="#wa"/></svg><span data-t>اسألي عن الدورات</span></a>
-    </div>
+  <section id="courses" class="courses fp" data-look="course" data-spin>
+    <div class="course-main"><div class="wrap">
+      <div class="course-card" data-r>
+        <img class="course-pic" src="media/course.jpg" alt="يد سمية وهي تشكل تموجة في الشعر" loading="lazy" onerror="this.remove()">
+        <div class="course-body">
+          <h2 data-t>تعلمي التساريح معي</h2>
+          <p data-t>راسليني لمعرفة تفاصيل الدورات والمواعيد الجاية</p>
+          <a class="btn matte" data-wa="السلام عليكم سمية، أبغى أعرف تفاصيل دورات التساريح ومواعيدها" href="https://wa.me/966506467665"><svg><use href="#wa"/></svg><span data-t>اسألي عن الدورات</span></a>
+        </div>
+      </div>
+    </div></div>
+    <footer>
+      <div class="wrap">
+        <div class="links">
+          <a href="https://wa.me/966506467665" data-wa="السلام عليكم سمية" data-t>واتساب</a>
+          <a href="https://www.instagram.com/somayyh_artist" target="_blank" rel="noopener" data-t>انستقرام</a>
+          <a href="https://www.tiktok.com/@somayyh_artist" target="_blank" rel="noopener" data-t>تيك توك</a>
+          <a href="tel:+966506467665" dir="ltr">0506467665</a>
+        </div>
+        <p data-t>سمية عابد، المدينة المنورة</p>
+      </div>
+    </footer>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="links">
-      <a href="https://wa.me/966506467665" data-wa="السلام عليكم سمية" data-t>واتساب</a>
-      <a href="https://www.instagram.com/somayyh_artist" target="_blank" rel="noopener" data-t>انستقرام</a>
-      <a href="https://www.tiktok.com/@somayyh_artist" target="_blank" rel="noopener" data-t>تيك توك</a>
-      <a href="tel:+966506467665" dir="ltr">0506467665</a>
-      <a href="?lang=en" data-lang="long">English</a>
-    </div>
-    <p data-t>سمية عابد، المدينة المنورة</p>
-  </div>
-</footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="عرض التسريحة بالحجم الكامل" hidden>
   <button type="button" class="lb-x" id="lb-x" aria-label="إغلاق">×</button>
@@ -942,7 +1013,7 @@
   });
 
   /* ---------- language ---------- */
-  var EN = {"اختاري التاريخ":"Pick a date","رفعة مع غرة":"Updo with fringe","ويفي ناعم":"Soft waves","شنيون مع تاج":"Chignon with tiara","عروسة بالطرحة":"Bride with veil","رفعة كيرلي":"Curly updo","رفعة بخصل ويفي":"Updo with wavy strands","شنيون منخفض":"Low chignon","شنيون عروسة":"Bridal chignon","رفعة عروسة":"Bridal updo","قبل وبعد":"Before and after","سمية عابد":"Somayyh Abed","احجزي موعد":"Book now","سـمـيـة":"Somayyh","عابد":"Abed","مختصة تساريح":"Hair stylist","المدينة المنورة":"Madinah","تساريح عرايس ومناسبات، ودورات تساريح. احجزي موعدك برسالة واتساب":"Bridal and occasion hairstyling, plus styling courses. Book with one WhatsApp message","احجزي على الواتساب":"Book on WhatsApp","شوفي شغلي":"See my work","تساريح عرايس":"Bridal hair","مناسبات":"Occasions","دورات":"Courses","عرايس":"Brides","تساريح مناسبات":"Occasion hair","دورات تساريح":"Styling courses","مليون":"M+","ألف":"K","مشاهدة في تيك توك":"TikTok views","إعجاب":"likes","متابع":"followers","أعمالي":"Portfolio","من شغلي":"My work","تساريح سويتها لعرايس وبنات في مناسباتهم. اسحبي، واضغطي على أي تسريحة تكبر":"Styles I have done for brides and their guests. Swipe, and tap any style to enlarge it","نص رفعة ويفي":"Half-up waves","رفعة باللولو":"Pearl updo","ويفي هوليوود":"Hollywood waves","رومانسية بالورد":"Romantic with flowers","رفعة ريترو":"Retro updo","رفعة عالية":"High bun","ويفي طويل":"Long waves","فيونكة":"Hair bow","تيك توك":"TikTok","انستقرام":"Instagram","→":"←","←":"→","الخدمات":"Services","وش أقدم":"What I offer","اختاري اللي يناسبك وراسليني مباشرة":"Pick what suits you and message me directly","تسريحة يوم الزواج وتركيب الطرحة":"Wedding day hairstyle and veil fitting","احجزي تسريحة عروسة":"Book bridal hair","للملكة والخطوبة والتخرج والعزايم، لك ولأخواتك وصديقاتك":"For milka and engagement parties, graduations and gatherings, for you, your sisters and your friends","احجزي تسريحة مناسبة":"Book occasion hair","دورات تتعلمين فيها التساريح. التفاصيل والمواعيد على الواتساب":"Courses where you learn hairstyling. Details and dates on WhatsApp","اسألي عن الدورات":"Ask about courses","الحجز":"Booking","جهزي طلبك في دقيقة":"Send your request in a minute","عبي التفاصيل ويوصلني طلبك مباشرة":"Fill in the details and your request reaches me directly","ايش طلبك؟":"What would you like?","تسريحة عروسة":"Bridal hair","تسريحة مناسبة":"Occasion hair","دورة تساريح":"Styling course","تاريخ المناسبة":"Event date","(اختياري)":"(optional)","كم شخص؟":"How many people?","اسمك":"Your name","اكتبي اسمك":"Please enter your name","رقم جوالك":"Your mobile number","اكتبي رقم جوال صحيح يبدأ بـ 05":"Enter a valid Saudi mobile number starting with 05","ملاحظات":"Notes","ارسلي الطلب":"Send request","جاري الإرسال":"Sending","أرد عليك على جوالك بالمواعيد المتاحة والسعر":"I will reply on your mobile with available times and the price","ما قدرنا نرسل طلبك الحين. جربي مرة ثانية، أو ارسليه واتساب":"We could not send your request just now. Try again, or send it on WhatsApp","ارسليه واتساب":"Send on WhatsApp","وصل طلبك":"Request received","طلب ثاني":"New request","الخطوات":"Process","كيف يتم الحجز":"How booking works","ثلاث خطوات وموعدك مأكد":"Three steps and your appointment is confirmed","ارسلي طلبك":"Send your request","من النموذج أو الواتساب: التاريخ ونوع التسريحة وعدد الأشخاص":"By the form or WhatsApp: the date, the style and how many people","نأكد الموعد":"We confirm the time","أرد عليك بالوقت المتاح والسعر":"I reply with the available time and the price","يوم المناسبة":"On the day","نبدأ في الوقت اللي اتفقنا عليه":"We start at the time we agreed","الدورات":"Academy","تبغين تتعلمين التساريح؟":"Want to learn hairstyling?","أقدم دورات في التساريح. راسليني وأعطيك التفاصيل والمواعيد الجاية":"I run hairstyling courses. Message me for details and upcoming dates","واتساب":"WhatsApp","سمية عابد، المدينة المنورة":"Somayyh Abed, Madinah","احجزي موعدك":"Book your appointment","أرقام من تيك توك":"Numbers from TikTok","سمية عابد، أعلى الصفحة":"Somayyh Abed, back to top","رمز سمية":"Somayyh symbol","الصورة السابقة":"Previous","الصورة التالية":"Next","زيادة العدد":"Increase","تقليل العدد":"Decrease","مثلا: طول شعرك، أو شكل التسريحة اللي في بالك":"e.g. your hair length, or the style you have in mind","عرض التسريحة بالحجم الكامل":"Full size view","إغلاق":"Close","التسريحة السابقة":"Previous style","التسريحة التالية":"Next style","السلام عليكم سمية، أبغى أحجز موعد تسريحة":"Hello Somayyh, I would like to book a hair appointment","السلام عليكم سمية، أبغى أحجز تسريحة عروسة":"Hello Somayyh, I would like to book bridal hair","السلام عليكم سمية، أبغى أحجز تسريحة لمناسبة":"Hello Somayyh, I would like to book hair for an occasion","السلام عليكم سمية، أبغى أعرف تفاصيل دورات التساريح ومواعيدها":"Hello Somayyh, I would like details and dates for your styling courses","السلام عليكم سمية":"Hello Somayyh"};
+  var EN = {"احجزي للعروس":"Book for a bride","احجزي لمناسبة":"Book for an occasion","جهزي طلبك":"Plan your booking","اختاري الخدمة وعبي بياناتك وأرد عليك":"Pick the service, add your details and I will get back to you","عروس":"Bride","مناسبة":"Occasion","دورة":"Course","كم تسريحة؟":"How many styles?","تعلمي التساريح معي":"Learn hairstyling with me","راسليني لمعرفة تفاصيل الدورات والمواعيد الجاية":"Message me for course details and upcoming dates","تساريح عرايس ومناسبات":"Bridal and occasion hairstyling","اختاري التاريخ":"Pick a date","رفعة مع غرة":"Updo with fringe","ويفي ناعم":"Soft waves","شنيون مع تاج":"Chignon with tiara","عروسة بالطرحة":"Bride with veil","رفعة كيرلي":"Curly updo","رفعة بخصل ويفي":"Updo with wavy strands","شنيون منخفض":"Low chignon","شنيون عروسة":"Bridal chignon","رفعة عروسة":"Bridal updo","قبل وبعد":"Before and after","سمية عابد":"Somayyh Abed","احجزي موعد":"Book now","سـمـيـة":"Somayyh","عابد":"Abed","مختصة تساريح":"Hair stylist","المدينة المنورة":"Madinah","تساريح عرايس ومناسبات، ودورات تساريح. احجزي موعدك برسالة واتساب":"Bridal and occasion hairstyling, plus styling courses. Book with one WhatsApp message","احجزي على الواتساب":"Book on WhatsApp","شوفي شغلي":"See my work","تساريح عرايس":"Bridal hair","مناسبات":"Occasions","دورات":"Courses","عرايس":"Brides","تساريح مناسبات":"Occasion hair","دورات تساريح":"Styling courses","مليون":"M+","ألف":"K","مشاهدة في تيك توك":"TikTok views","إعجاب":"likes","متابع":"followers","أعمالي":"Portfolio","من شغلي":"My work","تساريح سويتها لعرايس وبنات في مناسباتهم. اسحبي، واضغطي على أي تسريحة تكبر":"Styles I have done for brides and their guests. Swipe, and tap any style to enlarge it","نص رفعة ويفي":"Half-up waves","رفعة باللولو":"Pearl updo","ويفي هوليوود":"Hollywood waves","رومانسية بالورد":"Romantic with flowers","رفعة ريترو":"Retro updo","رفعة عالية":"High bun","ويفي طويل":"Long waves","فيونكة":"Hair bow","تيك توك":"TikTok","انستقرام":"Instagram","→":"←","←":"→","الخدمات":"Services","وش أقدم":"What I offer","اختاري اللي يناسبك وراسليني مباشرة":"Pick what suits you and message me directly","تسريحة يوم الزواج وتركيب الطرحة":"Wedding day hairstyle and veil fitting","احجزي تسريحة عروسة":"Book bridal hair","للملكة والخطوبة والتخرج والعزايم، لك ولأخواتك وصديقاتك":"For milka and engagement parties, graduations and gatherings, for you, your sisters and your friends","احجزي تسريحة مناسبة":"Book occasion hair","دورات تتعلمين فيها التساريح. التفاصيل والمواعيد على الواتساب":"Courses where you learn hairstyling. Details and dates on WhatsApp","اسألي عن الدورات":"Ask about courses","الحجز":"Booking","جهزي طلبك في دقيقة":"Send your request in a minute","عبي التفاصيل ويوصلني طلبك مباشرة":"Fill in the details and your request reaches me directly","ايش طلبك؟":"What would you like?","تسريحة عروسة":"Bridal hair","تسريحة مناسبة":"Occasion hair","دورة تساريح":"Styling course","تاريخ المناسبة":"Event date","(اختياري)":"(optional)","كم شخص؟":"How many people?","اسمك":"Your name","اكتبي اسمك":"Please enter your name","رقم جوالك":"Your mobile number","اكتبي رقم جوال صحيح يبدأ بـ 05":"Enter a valid Saudi mobile number starting with 05","ملاحظات":"Notes","ارسلي الطلب":"Send request","جاري الإرسال":"Sending","أرد عليك على جوالك بالمواعيد المتاحة والسعر":"I will reply on your mobile with available times and the price","ما قدرنا نرسل طلبك الحين. جربي مرة ثانية، أو ارسليه واتساب":"We could not send your request just now. Try again, or send it on WhatsApp","ارسليه واتساب":"Send on WhatsApp","وصل طلبك":"Request received","طلب ثاني":"New request","الخطوات":"Process","كيف يتم الحجز":"How booking works","ثلاث خطوات وموعدك مأكد":"Three steps and your appointment is confirmed","ارسلي طلبك":"Send your request","من النموذج أو الواتساب: التاريخ ونوع التسريحة وعدد الأشخاص":"By the form or WhatsApp: the date, the style and how many people","نأكد الموعد":"We confirm the time","أرد عليك بالوقت المتاح والسعر":"I reply with the available time and the price","يوم المناسبة":"On the day","نبدأ في الوقت اللي اتفقنا عليه":"We start at the time we agreed","الدورات":"Academy","تبغين تتعلمين التساريح؟":"Want to learn hairstyling?","أقدم دورات في التساريح. راسليني وأعطيك التفاصيل والمواعيد الجاية":"I run hairstyling courses. Message me for details and upcoming dates","واتساب":"WhatsApp","سمية عابد، المدينة المنورة":"Somayyh Abed, Madinah","احجزي موعدك":"Book your appointment","أرقام من تيك توك":"Numbers from TikTok","سمية عابد، أعلى الصفحة":"Somayyh Abed, back to top","رمز سمية":"Somayyh symbol","الصورة السابقة":"Previous","الصورة التالية":"Next","زيادة العدد":"Increase","تقليل العدد":"Decrease","مثلا: طول شعرك، أو شكل التسريحة اللي في بالك":"e.g. your hair length, or the style you have in mind","عرض التسريحة بالحجم الكامل":"Full size view","إغلاق":"Close","التسريحة السابقة":"Previous style","التسريحة التالية":"Next style","السلام عليكم سمية، أبغى أحجز موعد تسريحة":"Hello Somayyh, I would like to book a hair appointment","السلام عليكم سمية، أبغى أحجز تسريحة عروسة":"Hello Somayyh, I would like to book bridal hair","السلام عليكم سمية، أبغى أحجز تسريحة لمناسبة":"Hello Somayyh, I would like to book hair for an occasion","السلام عليكم سمية، أبغى أعرف تفاصيل دورات التساريح ومواعيدها":"Hello Somayyh, I would like details and dates for your styling courses","السلام عليكم سمية":"Hello Somayyh"};
   var lang = 'ar', langHooks = [];
   function tr(s) { return lang === 'en' && Object.prototype.hasOwnProperty.call(EN, s) ? EN[s] : s; }
   var tNodes = Array.prototype.slice.call(document.querySelectorAll('[data-t]'));
@@ -1038,6 +1109,7 @@
       steps.style.setProperty('--fill', clamp((vh * 0.72 - sr.top) / sr.height, 0, 1).toFixed(3));
       var fr = finale.getBoundingClientRect();
       scrollState.mix = clamp(1 - fr.top / vh, 0, 1);
+      root.classList.toggle('at-courses', fr.top < vh * 0.65 && fr.bottom > vh * 0.35);   // its own button is the only action there
     });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -1198,7 +1270,11 @@
   var chips = document.querySelectorAll('#types .chip');
   var fDate = document.getElementById('f-date'), fCount = document.getElementById('f-count');
   var dateInput = document.getElementById('date');
-  function dateState() { dateInput.parentNode.classList.toggle('empty', !dateInput.value); }
+  var datePh = document.getElementById('date-ph');
+  // the field shows «اختاري التاريخ» or the chosen date written in the page language, never the browser's English format
+  function dateState() { dateInput.parentNode.classList.toggle('empty', !dateInput.value); datePh.textContent = dateInput.value ? niceDate(dateInput.value, lang) : tr('اختاري التاريخ'); }
+  langHooks.push(dateState);
+  dateInput.addEventListener('click', function () { try { dateInput.showPicker(); } catch (e) {} });
   dateInput.addEventListener('input', dateState); dateInput.addEventListener('change', dateState); dateInput.addEventListener('blur', dateState);
   var countOut = document.getElementById('count'), note = document.getElementById('note');
   var now = new Date();
@@ -1231,7 +1307,7 @@
     else {
       lines.push((en ? 'I would like to book: ' : 'أبغى أحجز: ') + tr(type));
       if (dateInput.value) lines.push((en ? 'Date: ' : 'التاريخ: ') + niceDate(dateInput.value, lang));
-      lines.push((en ? 'People: ' : 'العدد: ') + count);
+      lines.push((en ? 'Styles: ' : 'عدد التساريح: ') + count);
     }
     var n = note.value.trim();
     if (n) lines.push((en ? 'Notes: ' : 'ملاحظات: ') + n);
@@ -1285,7 +1361,7 @@
     };
     if (!isCourse) {
       data['التاريخ'] = dateInput.value ? niceDate(dateInput.value, 'ar') : 'ما حددت';
-      data['العدد'] = String(count);
+      data['عدد التساريح'] = String(count);
     }
     if (note.value.trim()) data['ملاحظات'] = note.value.trim();
     if (lang === 'en') data['لغة العميلة'] = 'English';
@@ -1304,7 +1380,11 @@
   document.getElementById('again').addEventListener('click', function () {
     form.classList.remove('done'); sent.hidden = true; note.value = '';
   });
-  sync();
+  sync(); dateState();
+  // «احجزي للعروس» and the other service links open the form with that service already chosen
+  document.querySelectorAll('a[data-pick]').forEach(function (a) {
+    a.addEventListener('click', function () { var t = a.getAttribute('data-pick'); chips.forEach(function (c) { if (c.getAttribute('data-type') === t) c.click(); }); });
+  });
 
   var wanted = (location.search.match(/[?&]lang=(en|ar)/) || [])[1];
   if (!wanted) { try { wanted = localStorage.getItem('somayyh-lang'); } catch (e) {} }

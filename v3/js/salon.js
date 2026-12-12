@@ -461,7 +461,7 @@
   }
 
   /* ---------- frame ---------- */
-  var visible = true, last = 0, time = 0, running = false;
+  var visible = true, last = 0, time = 0, running = false, onFrame = null;
   function frame(now) {
     running = false;
     var raw = (now - last) / 1000 || 0.016, dt = Math.min(0.05, raw); last = now; time += dt;
@@ -479,6 +479,7 @@
     swingU.value = swing; acc.veil.rotation.y = swing * 0.5;
     dust.rotation.y = time * 0.03; dust.position.y = Math.sin(time * 0.2) * 0.2;
     renderer.render(scene, camera);
+    if (onFrame) onFrame();
     if (visible && !document.hidden) kick();
   }
   function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
@@ -487,7 +488,7 @@
   /* ---------- the page drives the model: each marked section has a look and a camera view ---------- */
   // the page shows her with the wavy style (user request); the game starts from it too
   var PAGE_STYLE = STYLES.indexOf('waves') > -1 ? 'waves' : (STYLES[0] || 'bald');
-  var game = { style: PAGE_STYLE, color: 'brown', acc: 'none' }, gameTurn = 0;   // gameTurn: the front/back buttons and the turn arrows
+  var game = { style: PAGE_STYLE, color: 'brown', acc: 'none' }, gameTurn = 0;   // gameTurn: set by the turn arrows
   function gameLook() { return { style: game.style, color: game.color, acc: game.acc === 'none' ? [] : [game.acc] }; }
   function page() { return { style: PAGE_STYLE, color: 'brown', acc: [] }; }
   var LOOKS = {
@@ -500,25 +501,44 @@
   };
   function viewFor(name) {
     var f = en() ? -1 : 1, side = -f * 2.35, m = small;
-    if (name === 'hero') return [{ yaw: 0.5 * f, pitch: 0.04, dist: m ? 16 : 13.5, x: m ? 0 : side, y: m ? 1.75 : 0.95 }, 0.42];
+    if (name === 'hero') return m ? fitHero(f) : [{ yaw: 0.5 * f, pitch: 0.04, dist: 13.5, x: side, y: 0.95 }, 0.42];
     if (name === 'bride') return [{ yaw: 0.6 * f, pitch: 0.05, dist: m ? 16 : 13.5, x: m ? 0 : side, y: m ? 1.6 : 0.95 }, 0.4];
     if (name === 'party') return [{ yaw: 0.45 * f, pitch: 0.04, dist: m ? 16 : 13.5, x: m ? 0 : side, y: m ? 1.75 : 0.95 }, 0.45];
-    if (name === 'course') return [{ yaw: 1.1 * f, pitch: 0.1, dist: m ? 13 : 11, x: m ? 0 : side, y: m ? 1.05 : 0.5 }, 0.5];
+    if (name === 'course') return fitCourse(f);
     if (name === 'game') return m ? fitAbovePanel(f) : [{ yaw: 0.3 * f + gameTurn, pitch: 0.05, dist: 13.5, x: side, y: 0.95 }, 0.12];
     return [{ yaw: -0.7 * f, pitch: 0.03, dist: m ? 19 : 22, x: m ? 0 : -side * 2.45, y: m ? 2.9 : -1.9 }, 0.5];
   }
-  // phones: the whole doll (hair to stand) fits between the title row and the front/back buttons
+  // phones, hero: hair and face fully in view between the top bar and the name, the text starts at her shoulders (user, 2026-12-12)
+  function offIn(el, anc) { var y = 0; while (el && el !== anc) { y += el.offsetTop; el = el.offsetParent; } return y; }
+  function fitHero(f) {
+    var vh = canvas.clientHeight || window.innerHeight, vw = canvas.clientWidth || window.innerWidth, hero = document.querySelector('.hero'), h1 = document.querySelector('.hero h1');
+    var top = 58, bottom = h1 && hero ? offIn(h1, hero) + 14 : vh * 0.62, tanH = Math.tan(camera.fov * Math.PI / 360);
+    var TOP = 1.6, CHEST = -2.5, HW = 4.2;   // hair top, where the long hair ends, hair width
+    var sc = Math.min(Math.max(140, bottom - top) / (TOP - CHEST), (vw - 16) / HW), dist = vh / (2 * sc * tanH);
+    if (hero && h1) hero.style.setProperty('--fade', Math.round(clamp(top + (TOP + 2.9) * sc - (bottom - 14), -220, -60)) + 'px');   // the shading starts under her dress, so the stand fades out
+    return [{ yaw: 0.5 * f, pitch: 0.04, dist: dist, x: 0, y: (vh / 2 - top) / sc - TOP - 0.6 }, 0.42];
+  }
+  // courses: the whole doll facing the screen, in the space above the card
+  function fitCourse(f) {
+    var vh = canvas.clientHeight || window.innerHeight, vw = canvas.clientWidth || window.innerWidth, sec = document.getElementById('courses'), card = sec && sec.querySelector('.course-card');
+    var top = 34, bottom = card ? offIn(card, sec) - 12 : vh * 0.5, F = Math.max(140, bottom - top), tanH = Math.tan(camera.fov * Math.PI / 360);
+    var TOP = 1.6, BOT = (D.floor || -4.22) - 0.06, sc = Math.min(F / (TOP - BOT), (vw - 16) / 4.2), extra = (F - (TOP - BOT) * sc) / 2;
+    return [{ yaw: 0.2 * f, pitch: 0.04, dist: vh / (2 * sc * tanH), x: 0, y: (vh / 2 - top - extra) / sc - TOP - 0.6 }, 0.3];
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (active === 'hero') apply('hero', true); });
+  // the courses card changes height when its picture loads or is missing, so fit the doll again then
+  if (window.ResizeObserver) { var cc = document.querySelector('.course-card'); if (cc) new ResizeObserver(function () { if (active === 'course') apply('course', true); }).observe(cc); }
+  // phones: the whole doll (hair to stand) fits between the title row and the sheet (in the challenge, its round, timer and wants)
   function fitAbovePanel(f) {
-    var vh = canvas.clientHeight || window.innerHeight, gt = document.querySelector('.g-top'), gv = document.querySelector('.g-view');
-    var ms = document.getElementById('g-mission'), pn = document.getElementById('g-panel'), playing = ms && !ms.hidden && pn && getComputedStyle(ms).position === 'absolute';
-    var top = gt ? gt.offsetTop + gt.offsetHeight + 4 : 18, bottom = playing ? pn.offsetTop + ms.offsetTop - 4 : gv ? gv.offsetTop - 2 : vh * 0.55, F = Math.max(150, bottom - top);   // in the challenge its card takes the place of the front/back buttons
+    var vh = canvas.clientHeight || window.innerHeight, gt = document.querySelector('.g-top'), ms = document.getElementById('g-mission'), pn = document.getElementById('g-panel');
+    var top = gt ? gt.offsetTop + gt.offsetHeight + 4 : 18, bottom = ms && !ms.hidden ? ms.offsetTop - 6 : pn ? pn.offsetTop - 8 : vh * 0.55, F = Math.max(150, bottom - top);
     var TOP = 1.6, BOT = (D.floor || -4.22) - 0.06, tanH = Math.tan(camera.fov * Math.PI / 360), dist = (TOP - BOT) * vh / (F * 2 * tanH) * 1.02;   // TOP: tallest hairstyle (ponytail), BOT: under the stand
     var Hw = 2 * dist * tanH, off = (vh / 2 - (top + F / 2)) * Hw / vh;
     return [{ yaw: 0.3 * f + gameTurn, pitch: 0.02, dist: dist, x: 0, y: -0.6 + off - (TOP + BOT) / 2 }, 0.12];
   }
   var marks = Array.prototype.slice.call(document.querySelectorAll('[data-look]')), active = '';
   function apply(name, force) {
-    if (name === active && !force) return; active = name; root.classList.toggle('at-game', name === 'game'); if (name === 'game') needTiara();
+    if (name === active && !force) return; active = name; if (name === 'game') needTiara();
     setLook(LOOKS[name]()); var v = viewFor(name); setView(v[0], v[1]);
     if (name !== 'game') { view.yaw += drag.yaw * 0.8; drag.yaw *= 0.2; }
   }
@@ -531,6 +551,8 @@
     });
     if (any !== visible) { visible = any; if (any) kick(); }
     if (best && any) apply(best.getAttribute('data-look'));
+    // game controls (turn arrows, no booking bar) only while the salon itself fills the middle of the screen, not in the sections after it
+    root.classList.toggle('at-game', !!(any && best && bd < 40 && best.getAttribute('data-look') === 'game'));
   }
   window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', function () { small = window.matchMedia('(max-width: 899px)').matches; apply(active, true); });
   apply('hero'); view = JSON.parse(JSON.stringify(vt)); onScroll(); kick();
@@ -578,7 +600,7 @@
   };
   var FIRST = SETS.style.length ? SETS.style[0][0] : 'bald';
   function nameOf(set, id) { var r = SETS[set].filter(function (x) { return x[0] === id; })[0]; return r ? (en() ? r[2] : r[1]) : ''; }
-  var tab = 'style', opts = el('g-opts'), mission = el('g-mission'), ask = el('g-ask'), bar = el('g-time'), scoreEl = el('g-score'), result = el('g-result'), wants = el('g-wants'), dots = el('g-dots');
+  var tab = 'style', opts = el('g-opts'), mission = el('g-mission'), ask = el('g-ask'), bar = el('g-time'), scoreEl = el('g-pts-n'), clock = el('g-left'), result = el('g-result'), wants = el('g-wants');
   function picOf(set, id) {
     // the doll with her face (no hair), the grey hair picture over it, and the chosen colour laid over the hair only
     if (set === 'style') {
@@ -613,22 +635,25 @@
   function changed() { apply('game', true); draw(); check(); renderWants(); }
   undoBtn.addEventListener('click', function () { var h = history.pop(); if (!h) return; game.style = h.style; game.color = h.color; game.acc = h.acc; changed(); });
   Array.prototype.forEach.call(panel.querySelectorAll('.g-tab'), function (t) { t.addEventListener('click', function () { tab = t.getAttribute('data-tab'); draw(); opts.scrollLeft = 0; }); });
-  // front, back and the turn arrows
-  var sides = document.querySelectorAll('.g-side button');
-  function turnTo(a) {
-    gameTurn = a; drag.yaw = 0; drag.vel = 0; apply('game', true);
-    var front = Math.cos(gameTurn) >= 0; Array.prototype.forEach.call(sides, function (b) { b.setAttribute('aria-pressed', String((b.getAttribute('data-side') === 'front') === front)); });
-  }
-  Array.prototype.forEach.call(sides, function (b) { b.addEventListener('click', function () { turnTo(b.getAttribute('data-side') === 'front' ? 0 : Math.PI); }); });
-  el('g-turn-a').addEventListener('click', function () { turnTo(gameTurn + Math.PI / 4); });
-  el('g-turn-b').addEventListener('click', function () { turnTo(gameTurn - Math.PI / 4); });
+  // the turn arrows: a quarter turn each, and they sit on both sides of the doll wherever the camera has her
+  function turnTo(a) { gameTurn = a; drag.yaw = 0; drag.vel = 0; apply('game', true); }
+  var arR = el('g-turn-r'), arL = el('g-turn-l'), arKey = '';
+  arR.addEventListener('click', function () { turnTo(gameTurn + Math.PI / 2); });
+  arL.addEventListener('click', function () { turnTo(gameTurn - Math.PI / 2); });
+  onFrame = function () {
+    if (active !== 'game') return;
+    var vw = canvas.clientWidth, vh = canvas.clientHeight, s = vh / (2 * view.dist * Math.tan(camera.fov * Math.PI / 360));   // pixels per unit at the doll
+    var cx = vw / 2 + view.x * s, cy = vh / 2 - (view.y - 1.3 + 0.6) * s, half = 1.85 * s + 26;   // her middle, and half her width with the hair
+    var y = Math.round(cy - 26), xl = Math.round(clamp(cx - half, 30, vw - 30) - 26), xr = Math.round(clamp(cx + half, 30, vw - 30) - 26), k = xl + ',' + xr + ',' + y;
+    if (k === arKey) return; arKey = k;
+    arL.style.transform = 'translate(' + xl + 'px,' + y + 'px)'; arR.style.transform = 'translate(' + xr + 'px,' + y + 'px)';
+  };
 
   // the challenge: a bride asks for a look, match it before the time runs out
   var ch = { on: false, round: 0, score: 0, want: null, left: 0, total: 0, timer: 0 }, ROUNDS = 5;
   function pick(set, not) { var a = SETS[set].filter(function (x) { return x[0] !== not; }); if (!a.length) a = SETS[set]; return a[Math.floor(Math.random() * a.length)][0]; }
   function renderWants() {
     var w = ch.want; wants.innerHTML = '';
-    dots.innerHTML = ''; for (var k = 1; k <= ROUNDS; k++) { var d = document.createElement('i'); d.className = k < ch.round ? 'done' : k === ch.round ? 'now' : ''; dots.appendChild(d); }
     if (!w) return;
     [['style', ''], ['color', '<i class="dot" style="--sw:' + COLORS[w.color] + '"></i>'], ['acc', '']].forEach(function (s) {
       var li = document.createElement('li'), id = w[s[0]], label = s[0] === 'acc' && id === 'none' ? (en() ? 'No extras' : 'بدون إكسسوار') : nameOf(s[0], id);
@@ -637,15 +662,15 @@
     });
   }
   function sayAsk() {
-    scoreEl.textContent = en() ? 'Score ' + ch.score : 'النقاط ' + ch.score;
+    scoreEl.textContent = ch.score;
     if (!ch.want) return;
-    ask.textContent = en() ? 'The bride wants' : 'العروسة تبغى';
+    ask.textContent = en() ? 'Round ' + ch.round + ' of ' + ROUNDS : 'الجولة ' + ch.round + ' من ' + ROUNDS;
     renderWants();
   }
   function nextRound() {
     ch.round++; if (ch.round > ROUNDS) return finish();
     ch.want = { style: pick('style', game.style), color: pick('color', game.color), acc: pick('acc', game.acc) };
-    ch.total = ch.left = 26 - ch.round * 2.5; sayAsk();
+    ch.total = ch.left = 26 - ch.round * 2.5; showClock(); sayAsk();
   }
   function matches() { var w = ch.want; return (game.style === w.style) + (game.color === w.color) + (game.acc === w.acc); }
   function check() {
@@ -654,14 +679,18 @@
     setTimeout(nextRound, 1100);
   }
   function flash(t) { ask.textContent = t; wants.querySelectorAll('li').forEach(function (li) { li.className = 'ok'; }); mission.classList.remove('pop'); void mission.offsetWidth; mission.classList.add('pop'); sayAsk(); }
+  function showClock() { var t = Math.max(0, Math.ceil(ch.left)), m = Math.floor(t / 60), x = t % 60, v = (m < 10 ? '0' : '') + m + ':' + (x < 10 ? '0' : '') + x; if (clock.textContent !== v) clock.textContent = v; }
   function tick() {
     if (!ch.on) return;
     if (ch.want) {
-      ch.left -= 0.1; bar.style.transform = 'scaleX(' + clamp(ch.left / ch.total, 0, 1) + ')';
+      ch.left -= 0.1; bar.style.transform = 'scaleX(' + clamp(ch.left / ch.total, 0, 1) + ')'; showClock();
       if (ch.left <= 0) { ch.score += matches() * 30; ch.want = null; flash(en() ? 'Time is up' : 'خلص الوقت'); setTimeout(nextRound, 1100); }
     }
   }
-  function playLabel() { el('g-play-t').textContent = ch.on ? (en() ? 'Stop' : 'إيقاف') : (en() ? 'Bride challenge' : 'تحدي العروسة'); }
+  function playLabel() {
+    el('g-play-t').textContent = ch.on ? (en() ? 'Stop' : 'إيقاف') : (en() ? 'Bride challenge' : 'تحدي العروسة');
+    el('g-title-t').textContent = ch.on ? (en() ? 'Bride challenge' : 'تحدي العروسة') : (en() ? "Somayyh's salon" : 'صالون سمية');
+  }
   function start() {
     ch = { on: true, round: 0, score: 0, want: null, left: 0, total: 1, timer: setInterval(tick, 100) };
     result.hidden = true; mission.hidden = false; salonEl.classList.add('playing'); playLabel(); nextRound(); refit();
@@ -689,15 +718,6 @@
     if (note && game.style !== 'bald') { note.value = text; note.dispatchEvent(new Event('input', { bubbles: true })); }
     var book = el('book'); if (book) book.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   });
-  // save a picture of the look
-  el('g-shot').addEventListener('click', function () {
-    renderer.render(scene, camera);
-    var c = document.createElement('canvas'), w = canvas.width, h = canvas.height, g = c.getContext('2d'); c.width = w; c.height = h;
-    var gr = g.createRadialGradient(w / 2, h * 0.2, 0, w / 2, h * 0.2, h); gr.addColorStop(0, '#4a1830'); gr.addColorStop(0.55, '#230c17'); gr.addColorStop(1, '#14080d');
-    g.fillStyle = gr; g.fillRect(0, 0, w, h); g.drawImage(canvas, 0, 0);
-    g.fillStyle = '#f6e3bf'; g.textAlign = 'center'; g.font = '500 ' + Math.round(w * 0.05) + 'px "El Messiri", sans-serif'; g.fillText(en() ? 'Somayyh Abed' : 'سمية عابد', w / 2, h - w * 0.07);
-    c.toBlob(function (b) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'somayyh-style.png'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); }, 'image/png');
-  });
   // on phones the doll is framed in the space above the panel, so keep that right when the panel changes size
   function refit() { if (active === 'game' && small) { var v = viewFor('game'); setView(v[0], v[1]); } }
   if (window.ResizeObserver) new ResizeObserver(refit).observe(panel);
@@ -710,7 +730,7 @@
       if (n._arl == null) n._arl = n.getAttribute('aria-label'); n.setAttribute('aria-label', en() ? n.getAttribute('data-en-label') : n._arl);
     });
     playLabel();
-    if (!ch.on) { ask.textContent = ''; scoreEl.textContent = ''; }
+    if (!ch.on) { ask.textContent = ''; scoreEl.textContent = '0'; }
     result.hidden = true; draw(); sayAsk(); apply(active, true);
   }
   new MutationObserver(words).observe(root, { attributes: true, attributeFilter: ['lang'] });
